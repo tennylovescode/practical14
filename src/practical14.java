@@ -1,13 +1,12 @@
 import java.util.*;
-
 public class practical14 {
 
-    // GLOBAL SETTINGS
+    //settings
     static final int N = 1 << 20;   // 1,048,576
     static final int REPETITIONS = 30;
     static String[] keys = new String[N];
 
-    // OPEN HASH (LINEAR PROBING)
+    //open hash
     static class OpenHash {
 
         static class Entry {
@@ -75,7 +74,7 @@ public class practical14 {
         }
     }
 
-    // CHAINED HASH
+    //hash chained
     static class ChainedHash {
 
         static class Node {
@@ -138,14 +137,14 @@ public class practical14 {
         }
     }
 
-    // MAIN PROGRAM
+    //main
     public static void main(String[] args) {
 
         generateData();
 
         double[] alphas = {0.75, 0.80, 0.85, 0.90, 0.95};
 
-        System.out.println("Average Lookup Times (seconds)");
+        System.out.println("Average value for lookup times(seconds)");
         System.out.println("-------------------------------------------------");
         System.out.printf("%-10s %-15s %-15s%n", "Alpha", "OpenHash", "ChainedHash");
 
@@ -162,7 +161,7 @@ public class practical14 {
         }
     }
 
-    // DATA GENERATION
+    //generation of data
     private static void generateData() {
         for (int i = 0; i < N; i++) {
             keys[i] = String.valueOf(i + 1);
@@ -173,7 +172,7 @@ public class practical14 {
         list.toArray(keys);
     }
 
-    // TIMING METHODS
+    //methods for timing
     private static double timeOpenHash(int entries, int m) {
 
         long totalTime = 0;
