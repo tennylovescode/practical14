@@ -2,16 +2,12 @@ import java.util.*;
 
 public class practical14 {
 
-    // ===============================
     // GLOBAL SETTINGS
-    // ===============================
     static final int N = 1 << 20;   // 1,048,576
     static final int REPETITIONS = 30;
     static String[] keys = new String[N];
 
-    // ===============================
     // OPEN HASH (LINEAR PROBING)
-    // ===============================
     static class OpenHash {
 
         static class Entry {
@@ -79,9 +75,7 @@ public class practical14 {
         }
     }
 
-    // ===============================
     // CHAINED HASH
-    // ===============================
     static class ChainedHash {
 
         static class Node {
@@ -144,9 +138,7 @@ public class practical14 {
         }
     }
 
-    // ===============================
     // MAIN PROGRAM
-    // ===============================
     public static void main(String[] args) {
 
         generateData();
@@ -170,9 +162,7 @@ public class practical14 {
         }
     }
 
-    // ===============================
     // DATA GENERATION
-    // ===============================
     private static void generateData() {
         for (int i = 0; i < N; i++) {
             keys[i] = String.valueOf(i + 1);
@@ -183,9 +173,7 @@ public class practical14 {
         list.toArray(keys);
     }
 
-    // ===============================
     // TIMING METHODS
-    // ===============================
     private static double timeOpenHash(int entries, int m) {
 
         long totalTime = 0;
